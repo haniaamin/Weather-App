@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+  </head>
+
+  <style>
+    body {
+      background: linear-gradient(to right, #6dd5fa, #2980b9);
+      font-family: "Arial", sans-serif;
+    }
+
+    .title-shadow {
+      text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.4);
+      font-size: clamp(28px, 5vw, 48px);
+      text-align: center;
+    }
+
+    .weather-card {
+      background: rgba(0, 0, 0, 0.4);
+      color: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .custom-input {
+      width: 75%;
+      max-width: 260px;
+    }
+
+    .btn {
+      color: #333;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background: #f39c12;
+      transform: scale(1.05);
+    }
+
+    .result {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 576px) {
+      .weather-card {
+        padding: 15px;
+      }
+
+      .custom-input {
+        width: 80%;
+      }
+    }
+  </style>
+
+  <body>
+    <div
+      class="d-flex flex-column justify-content-center align-items-center min-vh-100 px-3"
+    >
+      <h1 class="fw-bold text-white mb-4 title-shadow">🌤️ Weather App</h1>
+      <div class="weather-card text-center">
+        <input
+          type="text"
+          id="cityInput"
+          class="form-control custom-input mb-3 rounded-3 shadow-none mx-auto"
+          placeholder="Enter city name"
+        />
+
+        <button
+          class="btn btn-warning fw-bold px-4 rounded-3"
+          onclick="getWeather()"
+        >
+          Get Weather
+        </button>
+        <div class="result rounded-4 mt-4">
+          <div class="resultInfo d-none">
+            <h4 id="cityName"></h4>
+            <p>🌡 Temp: <span id="temp"></span> °C</p>
+            <p>☁ Condition: <span id="condition"></span></p>
+            <p>💨 Wind: <span id="wind"></span> kph</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <script>
+    let apiKey = "d72a0c7727f2451298b180127260902";
+
+    function getWeather() {
+      let city = document.getElementById("cityInput").value;
+      let resultInfo = document.querySelector(".resultInfo");
+      let url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}&aqi=no`;
+      fetch(url)
+        .then((response) => response.json())
+        .then((data) => {
+          document.getElementById("cityName").innerText =
+            data.location.name + ", " + data.location.country;
+          document.getElementById("temp").innerText = data.current.temp_c;
+          document.getElementById("condition").innerText =
+            data.current.condition.text;
+          document.getElementById("wind").innerText = data.current.wind_kph;
+          resultInfo.classList.remove("d-none");
+        })
+        .catch((error) => {
+          alert("City not found ❌");
+          resultInfo.classList.add("d-none");
+        });
+    }
+  </script>
+</html>
